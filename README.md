@@ -62,10 +62,12 @@ The collected temperatures are stored in an Excel workbook in a structured forma
 
 | Governorate | Temperature |
 |---|---|
-| Alexandria | Temperature |
-| Cairo | Temperature |
-| Luxor | Temperature |
-| Port Said | Temperature |
+| Alexandria | — |
+| Cairo | — |
+| Luxor | — |
+| Port Said | — |
+
+Temperature values are populated by the automation when the workflow runs.
 
 ## 🛠️ Technologies Used
 
