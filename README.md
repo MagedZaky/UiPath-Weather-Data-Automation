@@ -1,64 +1,55 @@
-# 🌤️ UiPath Weather Data Automation
+# UiPath Weather Data Automation
 
-A UiPath automation project that retrieves weather temperature data for selected Egyptian governorates from Google and stores the collected results in an Excel workbook.
+A UiPath Studio project that searches Google for current temperatures in four Egyptian governorates and writes the extracted values to an Excel workbook.
 
-## 📌 Project Overview
+## At a glance
 
-This project demonstrates how **UiPath** can be used to automate web data extraction and data entry into Excel.
+| Item | Details |
+|---|---|
+| Entry point | `Main.xaml` |
+| Locations | Alexandria, Cairo, Luxor, and Port Said |
+| Output workbook | `Temp.xlsx` |
+| Output worksheet | `Sheet 1` |
+| Data source | Google Search weather results |
 
-The automation searches Google for the weather information of selected Egyptian governorates, extracts the current temperature, and stores the results in an Excel file.
+## Workflow structure
 
-## 🎯 Objectives
+`Main.xaml` invokes one workflow for each location:
 
-- Automate Google weather searches using UiPath.
-- Extract temperature information from Google search results.
-- Process multiple Egyptian governorates.
-- Use separate workflows for each governorate.
-- Pass extracted values between workflows using **Arguments**.
-- Store the collected weather data in an Excel workbook.
+| Workflow | Location |
+|---|---|
+| `GetAlexandriaWeather.xaml` | Alexandria |
+| `GetCairoWeather.xaml` | Cairo |
+| `GetLuxorWeather.xaml` | Luxor |
+| `GetPortSaidWeather.xaml` | Port Said |
 
-## 📍 Governorates
+Each child workflow opens Google, searches for the location's temperature, reads the value from the weather result, and writes it to the workbook. The child workflows return their values to the main workflow through UiPath arguments.
 
-The automation currently handles:
+## Requirements
 
-- Alexandria
-- Cairo
-- Luxor
-- Port Said
+The project metadata lists these versions:
 
-## ⚙️ Workflow Structure
+| Component | Version |
+|---|---|
+| UiPath Studio | 26.0.200.0 |
+| UiPath.Excel.Activities | 3.6.0-preview |
+| UiPath.System.Activities | 26.6.3 |
+| UiPath.UIAutomation.Activities | 26.10.3 |
 
-```text
-Main.xaml
-│
-├── GetAlexandriaWeather.xaml
-├── GetCairoWeather.xaml
-├── GetLuxorWeather.xaml
-└── GetPortSaidWeather.xaml
-```
+The workflow also requires internet access, Google Chrome, and the UiPath browser extension enabled in Chrome. Restore the project dependencies in Studio before running.
 
-### Main.xaml
+## Run locally
 
-The main workflow controls the execution of the automation and invokes the individual governorate workflows.
+1. Clone or download this repository and open it in UiPath Studio using `project.json`.
+2. Restore the listed packages and confirm the UiPath Chrome extension is enabled.
+3. Keep `Temp.xlsx` in the project and confirm that it contains the expected `Sheet 1` worksheet.
+4. Before running on another computer, update the workbook path in each of the four location workflows. The current XAML files use the original machine's absolute path:
+   `C:\Users\maged\Documents\UiPath\Weather\Temp.xlsx`
+5. Run `Main.xaml`, then inspect the temperature values in `Temp.xlsx`.
 
-### Governorate Workflows
+## Output
 
-Each workflow:
-
-1. Opens Google.
-2. Searches for the weather of the specified governorate.
-3. Extracts the temperature.
-4. Returns the temperature to `Main.xaml` using an Output Argument.
-
-Example:
-
-```text
-out_Temperature → alexTemperature
-```
-
-## 📊 Output
-
-The collected temperatures are stored in an Excel workbook in a structured format:
+The workbook has one row for each location. The repository does not include fixed sample temperatures because the values are collected when the automation runs and can change.
 
 | Governorate | Temperature |
 |---|---|
@@ -67,53 +58,10 @@ The collected temperatures are stored in an Excel workbook in a structured forma
 | Luxor | — |
 | Port Said | — |
 
-Temperature values are populated by the automation when the workflow runs.
+## Known limitations
 
-## 🛠️ Technologies Used
+- **Machine-specific workbook path:** each child workflow currently points to an absolute path on the original machine. Update all four paths before running elsewhere. A configurable path or a path relative to the project would make the workflow easier to move.
+- **Web-page dependency:** Google may change its layout, selectors, language, or weather-result availability. Recheck the selectors if extraction stops working.
+- **Live data:** temperatures reflect the search result at run time and are not a historical or forecast dataset.
 
-- **UiPath Studio**
-- **UiPath Web Automation**
-- **Google Search**
-- **Excel Workbook**
-- **UiPath Arguments & Variables**
-
-## 🔄 Automation Flow
-
-```text
-Start
-  ↓
-Open Google
-  ↓
-Search Governorate Weather
-  ↓
-Extract Temperature
-  ↓
-Pass Temperature Using Output Argument
-  ↓
-Return to Main Workflow
-  ↓
-Write Data to Excel
-  ↓
-Next Governorate
-  ↓
-End
-```
-
-## 💡 Key UiPath Concepts Demonstrated
-
-- Workflow modularization
-- Invoke Workflow File
-- Input/Output Arguments
-- Variables
-- Web UI Automation
-- Data Extraction
-- Excel Workbook activities
-- Sequential automation
-
-## 👨‍💻 Author
-
-**Maged Mohammed Abdalkader**
-
----
-
-⭐ This project was created as a practical UiPath automation project to demonstrate web automation, data extraction, workflow modularization, and Excel data handling.
+No license file is currently included. Add a license if you want to state explicit reuse terms.
